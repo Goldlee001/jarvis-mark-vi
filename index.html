@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#00e5ff" />
+  <title>J.A.R.V.I.S. Mark VI</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="hud" id="hud">
+    <div class="header">
+      <div>
+        <h1>J.A.R.V.I.S.</h1>
+        <span class="sub-tag">MARK VI // STANDALONE CORE</span>
+      </div>
+      <div class="header-right">
+        <span id="status">ONLINE</span>
+        <button id="keyBtn" class="mini-btn" title="Configure API Key">KEY</button>
+        <button id="themeBtn" class="mini-btn" title="Switch HUD Theme">MODE</button>
+      </div>
+    </div>
+
+    <!-- Live Device & Weather Telemetry -->
+    <div class="telemetry">
+      <div class="tele-box">
+        <span class="label">PWR</span>
+        <span id="batteryLevel">SCANNING...</span>
+      </div>
+      <div class="tele-box">
+        <span class="label">ENV</span>
+        <span id="weatherHud">--°C</span>
+      </div>
+      <div class="tele-box">
+        <span class="label">CLOCK</span>
+        <span id="liveClock">--:--</span>
+      </div>
+    </div>
+
+    <!-- Arc Reactor Core + Voice Equalizer -->
+    <div class="core-container">
+      <div class="outer-ring"></div>
+      <div class="arc-reactor" id="reactor">
+        <div class="inner-ring"></div>
+        <div class="equalizer" id="equalizer">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Output Console -->
+    <div class="console" id="console">
+      <p class="jarvis-msg">Mark VI standalone core active, Sir. Tap KEY above if you need to link your neural API key.</p>
+    </div>
+
+    <!-- Quick Tap Commands -->
+    <div class="quick-chips">
+      <button class="chip" data-cmd="system status">STATUS</button>
+      <button class="chip" data-cmd="weather report">WEATHER</button>
+      <button class="chip" data-cmd="read notes">NOTES</button>
+      <button class="chip" data-cmd="give me a coding challenge">DRILL</button>
+      <button class="chip" id="wipeMemoryBtn">WIPE MEM</button>
+      <button class="chip" id="muteBtn">VOICE: ON</button>
+    </div>
+
+    <!-- Command Input -->
+    <div class="controls">
+      <input type="text" id="commandInput" placeholder="Speak or enter directive..." />
+      <button id="sendBtn">EXEC</button>
+      <button id="micBtn">🎤</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
