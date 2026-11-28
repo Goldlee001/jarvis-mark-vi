@@ -1,0 +1,21 @@
+{
+  "name": "J.A.R.V.I.S. Mark VI",
+  "short_name": "J.A.R.V.I.S.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#02080f",
+  "theme_color": "#00e5ff",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%2302080f'/%3E%3Ccircle cx='96' cy='96' r='68' fill='none' stroke='%2300e5ff' stroke-width='10'/%3E%3Ccircle cx='96' cy='96' r='42' fill='none' stroke='%2300ff9d' stroke-width='6' stroke-dasharray='14 8'/%3E%3Ccircle cx='96' cy='96' r='18' fill='%2300e5ff'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%2302080f'/%3E%3Ccircle cx='256' cy='256' r='180' fill='none' stroke='%2300e5ff' stroke-width='24'/%3E%3Ccircle cx='256' cy='256' r='112' fill='none' stroke='%2300ff9d' stroke-width='16' stroke-dasharray='36 20'/%3E%3Ccircle cx='256' cy='256' r='48' fill='%2300e5ff'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
