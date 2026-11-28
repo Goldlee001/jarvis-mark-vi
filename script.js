@@ -14,7 +14,7 @@ const wipeMemoryBtn = document.getElementById("wipeMemoryBtn");
 
 // Load API key from secure local storage or fallback constant
 let GEMINI_API_KEY = localStorage.getItem("jarvis_api_key") || "AQ.Ab8RN6JP2fEFi8_S-9kwW9xmZIsPgg5uHFOKp-muZ8wEXJsQWw";
-const GEMINI_MODEL = "gemini-3.8-flash";
+const GEMINI_MODEL = "gemini-2.5-flash";
 
 // Register Service Worker for offline PWA support
 if ("serviceWorker" in navigator) {
