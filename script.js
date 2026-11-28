@@ -13,8 +13,8 @@ const muteBtn = document.getElementById("muteBtn");
 const wipeMemoryBtn = document.getElementById("wipeMemoryBtn");
 
 // Load API key from secure local storage or fallback constant
-let GEMINI_API_KEY = localStorage.getItem("jarvis_api_key") || "AQ.Ab8RN6JP2fEFi8_S-9kwW9xmZIsPgg5uHFOKp-muZ8wEXJsQWw";
-const GEMINI_MODEL = "gemini-2.5-flash";
+let GEMINI_API_KEY = localStorage.getItem("jarvis_api_key") || "AQ.Ab8RN6KLWR73BZsJKKrFFIyedFoNS_E4GAmz3B9Z7Tm7F3oydw";
+const GEMINI_MODEL = "gemini-3.8-flash";
 
 // Register Service Worker for offline PWA support
 if ("serviceWorker" in navigator) {
@@ -263,6 +263,67 @@ function processCommand(rawCmd) {
     speak(`Current conditions: ${currentWeatherSummary}.`);
   } else if (cmd === "time") {
     speak(`The time is ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}.`);
+  } else if (cmd === "read notes") {
+    const notes = Actions.getNotes();
+    if (notes.length === 0) speak("Your memory archive is empty.");
+    else speak(`You have ${notes.length} notes: ${notes.map((n, i) => `${i + 1}. ${n.text}`).join(". ")}`);
+  } else if (cmd.startsWith("calculate ")) {
+    const expr = cmd.replace("calculate ", "").replace(/[^0-9+\-*/().%\s]/g, "");
+    try {
+      speak(`The answer is ${Function(`"use strict"; return (${expr})`)()}.`);
+    } catch {
+      speak("Invalid equation.");
+    }
+  } else {
+    askGeminiAgent(cleanCmd);
+  }
+}
+
+// 9. Controls & Quick Chips
+sendBtn.addEventListener("click", () => {
+  processCommand(commandInput.value);
+  commandInput.value = "";
+});
+
+commandInput.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") {
+    processCommand(commandInput.value);
+    commandInput.value = "";
+  }
+});
+
+document.querySelectorAll(".chip[data-cmd]").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    processCommand(chip.getAttribute("data-cmd"));
+  });
+});
+
+// 10. Speech Recognition
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SpeechRecognition) {
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+
+  micBtn.addEventListener("click", () => {
+    statusText.textContent = "LISTENING";
+    recognition.start();
+  });
+
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    statusText.textContent = "ONLINE";
+    processCommand(transcript);
+  };
+
+  recognition.onerror = () => {
+    statusText.textContent = "USE CHROME";
+  };
+} else {
+  micBtn.addEventListener("click", () => {
+    speak("Voice input requires Chrome. Open your exported HTML file in Google Chrome for full microphone access.");
+  });
+}
+.`);
   } else if (cmd === "read notes") {
     const notes = Actions.getNotes();
     if (notes.length === 0) speak("Your memory archive is empty.");
